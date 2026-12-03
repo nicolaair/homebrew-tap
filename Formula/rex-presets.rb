@@ -1,13 +1,15 @@
 class RexPresets < Formula
   desc "Reusable Lua presets for the Rex terminal multiplexer"
   homepage "https://github.com/nicolaair/rex-presets"
-  url "https://github.com/nicolaair/rex-presets/archive/refs/tags/v0.2.0.tar.gz"
-  sha256 "6fe560571ae92789015aa031a91d89d9253344c87953c494f0000280021d0b3b"
+  url "https://github.com/nicolaair/rex-presets/archive/refs/tags/v0.3.0.tar.gz"
+  sha256 "01ad74604ccf99e4d2a4dacad9b8557d898a06b12c88e90818fb461b103cf54a"
   license "MIT"
 
   def install
     pkgshare.install "rex_presets"
+    pkgshare.install "rex_presets.lua"
     bin.install "bin/rex-presets-tracker"
+    bin.install "bin/rex-presets"
   end
 
   service do
@@ -19,8 +21,8 @@ class RexPresets < Formula
 
   def caveats
     text = <<~EOS
-      package.path = "#{opt_pkgshare}/?.lua;" .. package.path
-      require("rex_presets.tab_after_current").setup()
+      Enable presets with `rex-presets add agents typography`.
+      Run `rex-presets list` to see available presets and groups.
 
       For unseen-first `alt+cmd+.`, run: brew services start rex-presets
       Run the tracker on the same machine and as the same user as the Rex server
@@ -35,8 +37,11 @@ class RexPresets < Formula
   end
 
   test do
+    assert_path_exists pkgshare/"rex_presets.lua"
     assert_path_exists pkgshare/"rex_presets/lib/client.lua"
     assert_path_exists pkgshare/"rex_presets/scripts/attention_tracker.lua"
     assert_predicate bin/"rex-presets-tracker", :executable?
+    assert_predicate bin/"rex-presets", :executable?
+    system bin/"rex-presets", "list"
   end
 end
