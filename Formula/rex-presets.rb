@@ -1,8 +1,8 @@
 class RexPresets < Formula
   desc "Reusable Lua presets for the Rex terminal multiplexer"
   homepage "https://github.com/nicolaair/rex-presets"
-  url "https://github.com/nicolaair/rex-presets/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "f6b9b9a921531ad4b9b1ea3af94ec9b6c12c29b60ee1ca0a3da57b57db5cac0e"
+  url "https://github.com/nicolaair/rex-presets/archive/refs/tags/v0.2.0.tar.gz"
+  sha256 "6fe560571ae92789015aa031a91d89d9253344c87953c494f0000280021d0b3b"
   license "MIT"
 
   def install
